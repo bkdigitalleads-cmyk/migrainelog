@@ -9,9 +9,12 @@ import { nameForShare, writeShareFile } from './files';
 import { attacksCsv, exportName, reportHtml, ReportModel } from './report';
 import type { Attack } from './model';
 
+/** The page margins in points, in the preview's proportions. The iPhone ignores margins set in the CSS. */
+const PDF_MARGINS = { top: 37, right: 31, bottom: 37, left: 31 };
+
 /** Prints the report to a PDF and opens the share sheet for it (Mail, Messages, Files, AirDrop). */
 export async function shareReport(model: ReportModel): Promise<void> {
-  const printed = await Print.printToFileAsync({ html: reportHtml(model) });
+  const printed = await Print.printToFileAsync({ html: reportHtml(model), margins: PDF_MARGINS });
   const name = exportName('report', Date.now());
   const uri = nameForShare(printed.uri, `${name}.pdf`);
   if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: name });
@@ -19,7 +22,7 @@ export async function shareReport(model: ReportModel): Promise<void> {
 
 /** The system print sheet, straight to a printer or a PDF. */
 export async function printReport(model: ReportModel): Promise<void> {
-  await Print.printAsync({ html: reportHtml(model) });
+  await Print.printAsync({ html: reportHtml(model), margins: PDF_MARGINS });
 }
 
 /** Every attack as a CSV file, through the share sheet. */
