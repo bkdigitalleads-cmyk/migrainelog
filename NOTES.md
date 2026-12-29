@@ -2,6 +2,21 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why, and how it was checked.
 
+- 2026-12-27: 1.0.2 build 4 (same branch and pull request, NOT merged). Only app.json changes: version 1.0.1 to 1.0.2, build 3 to 4. The live version is 1.0.1 (3). This one carries the support address fix, the keyboard fix, the PDF margins and the trial wait limit below.
+  - This build is to be made on Brian's Mac, not in Expo's cloud: `eas build --platform ios --local` with Xcode 26.6, from a fresh clone of this branch, then `eas submit`. Pumping 1.0.4 (6) and Barometer 1.0.1 (4) were built that way on Dec 27.
+  - When this pull request is merged after a local build, the merge commit message must carry `[eas skip]`, or the EAS workflow builds number 4 a second time and the upload fails.
+  - Checked: npx tsc --noEmit clean; npm test passes.
+
+- 2026-12-27: four fixes for the next build (branch claude/keyboard-support-address-pdf-margins, pull request, NOT merged; app.json unchanged at 1.0.1 build 3, so raise the build number before merging; merging starts a build). Why: on Dec 27 the app was run in the iOS simulator on Brian's Mac (a scratch copy built with Xcode 27).
+  - Settings showed the wrong mail address as the support address. The only support address is bkdigitalleads@gmail.com. src/links.ts, one line. The website pages already had the right one. This is in the live app until the next build ships.
+  - The keyboard covered the box being typed in: "Your own trigger" and the note on the attack details page, and the trigger box in Settings. Those pages now move the box above the keyboard and follow the typing line by line (src/screens/Details.tsx, src/screens/Settings.tsx).
+  - The doctor report PDF had no margins: text sat on the edge of the paper. The iPhone ignores margins set in the page's CSS, so they are now passed to the PDF maker, for the shared file and for Print (src/exporting.ts, src/report.ts).
+  - The trial pages and the upgrade screen waited for the App Store's answer about a free trial with no time limit, which can leave a spinner and no button. Both now wait at most 5 seconds and carry on as when no trial is on offer (`withTrialWait`, src/trial.ts; src/screens/Welcome.tsx, src/screens/Paywall.tsx). Same change as in Barometer.
+  - tests/wiring.test.mjs: new, four checks: the support address and no other mail address in src/, docs/, store/, App.tsx or app.json; the PDF margins; the keyboard setting on the two pages; the trial wait.
+  - The fixes were worked out and tested in the simulator session, saved as two patches, and applied here unchanged. Tested there on a simulated iPhone 17: own trigger and a long note, saved; the Settings trigger box; a 90 day report with 40 sample attacks, margins holding on every page; the upgrade screen with the App Store made to never answer.
+  - Noticed, not changed: after "Save this attack?" the Save button does nothing and says nothing when no length is set. The Report page says "on one page" but a 90 day report with two attacks came out as three pages. For an attack that began less than 4 hours ago, tapping "4 h" quietly sets a shorter time. The upgrade screen opened from inside the app lists Weekly as only "$4.99 a week" while the small print says it starts with 3 days free. "Delete everything I logged" keeps your own triggers and the message does not say so. "Less than a minute" shows next to "1 min".
+  - Checked: npx tsc --noEmit clean; npm test 34 pass (30 before).
+
 - 2026-11-17: 1.0.1 build 3 (version 1.0.0 to 1.0.1, ios.buildNumber 2 to 3; branch claude/migraine-1.0.1 from main at 402980c, PR to main, not merged, no build). A keywords release: the live App Store version is 1.0, and this one exists to ship new keywords and a Spanish (Mexico) locale. No feature, design or code changes.
   - Keywords (English): health,medicine,aura,chronic,doctor,report,diary,journal,trigger,pill,calendar,illness,vertigo,days (99; "relief" became "illness"). No word repeats the name or subtitle.
   - New Spanish (Mexico) locale in store/metadata.md, text in English like the app: name "Headache Diary: Migraine Log" (28), subtitle "Symptom, Pain & Pill Tracker" (28), keywords health,medication,chronic,illness,journal,cluster,tension,sinus,aura,vertigo,doctor,report,calendar (99), with no word from that locale's name or subtitle.

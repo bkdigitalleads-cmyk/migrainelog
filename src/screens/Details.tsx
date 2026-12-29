@@ -236,14 +236,14 @@ export default function DetailsScreen({ attackId, day, onClose }: { attackId: nu
   const small = [type.small, { color: theme.inkFaint }];
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView enabled={Platform.OS !== 'ios'} style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Header
         theme={theme}
         title={isNew ? `A past ${noun(track)}` : 'Details'}
         back={{ label: isNew ? 'Cancel' : 'Done', onPress: close }}
         right={isNew ? <TextLink theme={theme} label="Save" onPress={saveNew} color={lengthSet ? theme.ink : theme.inkFaint} /> : undefined}
       />
-      <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]} keyboardShouldPersistTaps="handled">
+      <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + space.xxl }]} keyboardShouldPersistTaps="handled">
         <Text style={[type.small, { color: theme.inkSoft }]}>
           {isNew ? 'Everything here is optional except how long it lasted.' : 'Saved as you go. Everything is optional; add what you remember.'}
         </Text>
@@ -403,6 +403,7 @@ export default function DetailsScreen({ attackId, day, onClose }: { attackId: nu
             style={[input, styles.note]}
             keyboardAppearance={kb}
             multiline
+            scrollEnabled={false}
             maxLength={2000}
             accessibilityLabel="Note"
           />

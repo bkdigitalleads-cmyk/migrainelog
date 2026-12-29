@@ -275,7 +275,6 @@ export function rangeText(r: { from: string; to: string; rangeDays: number }): s
 }
 
 const CSS = `
-  @page { margin: 40px 44px 56px; }
   body { font-family: -apple-system, Helvetica, Arial, sans-serif; color: #1f1d22; font-size: 11px; line-height: 1.45; margin: 0; }
   h1 { font-size: 20px; margin: 0 0 2px; font-weight: 700; }
   h2 { font-size: 13px; margin: 18px 0 6px; font-weight: 700; }

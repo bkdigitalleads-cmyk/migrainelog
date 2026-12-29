@@ -5,7 +5,7 @@ import { PurchasesOffering, PurchasesPackage } from 'react-native-purchases';
 import { useTheme, fonts, radius, space, tabular, type, Theme } from '../theme';
 import { useApp, PaywallReason } from '../state';
 import { getOffering, purchasePackage, restorePurchases, isBillingAvailable } from '../purchases';
-import { getTrialEligibleIds, trialLabel } from '../trial';
+import { getTrialEligibleIds, trialLabel, withTrialWait } from '../trial';
 import { cancelTrialReminder, scheduleTrialReminderIfTrial } from '../reminder';
 import { planOrder, preselect, PlanType } from '../offer';
 import { TERMS_URL } from '../links';
@@ -87,7 +87,7 @@ export default function PaywallModal({ privacyUrl, onboarding = false }: { priva
     (async () => {
       const off = await getOffering();
       setOffering(off);
-      setTrialEligible(await getTrialEligibleIds(off?.availablePackages ?? []));
+      setTrialEligible(await withTrialWait(getTrialEligibleIds(off?.availablePackages ?? []), new Set<string>()));
       const pkgs = (off?.availablePackages ?? []).filter((p) => typeOf(p) != null);
       const pick = preselect(pkgs.map((p) => typeOf(p) as string), onboarding);
       setSelected(pkgs.find((p) => typeOf(p) === pick) ?? off?.availablePackages?.[0] ?? null);

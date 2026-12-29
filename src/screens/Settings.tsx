@@ -85,7 +85,7 @@ export default function SettingsScreen({ onBack }: { onBack: () => void }) {
   return (
     <View style={{ flex: 1 }}>
       <Header theme={theme} title="Settings" back={{ label: 'Log', onPress: onBack }} />
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 48 }} keyboardShouldPersistTaps="handled">
+      <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={{ paddingBottom: insets.bottom + 48 }} keyboardShouldPersistTaps="handled">
         {isPro ? (
           <Section theme={theme} first title="Pro is on" note="The monthly numbers, the report to share and print, your whole history and the CSV." />
         ) : (
